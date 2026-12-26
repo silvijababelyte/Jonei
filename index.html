@@ -13,8 +13,9 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{background:#e9c3d4}
   html,body{margin:0;overflow-x:hidden}
-  body{font-family:Montserrat,-apple-system,BlinkMacSystemFont,sans-serif;background:#e9c3d4}
-  #fit{position:relative;margin:0 auto;overflow:hidden}
+  body{font-family:Montserrat,-apple-system,BlinkMacSystemFont,sans-serif;background:#e9c3d4;
+    display:flex;min-height:100vh;min-height:100dvh}
+  #fit{position:relative;margin:auto;overflow:hidden}
   #stage{position:absolute;top:0;left:0;width:390px;height:844px;
     transform-origin:0 0;overflow:hidden}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -221,13 +222,21 @@
     fitBox.style.height = (stageH * s) + 'px';
   };
   function setStageH(h){ baseH = Math.max(844, Math.round(h)); fit(); }
+  // the art is taller than most phone viewports, so sit it in the middle
+  // rather than hard against the top
+  function centreStage(){
+    if (current === 'testas2') { scrollTo(0, 0); return; }
+    const s = Math.min(innerWidth, 430) / 390;
+    scrollTo(0, Math.max(0, (stageH * s - innerHeight) / 2));
+  }
   function paint(name){
     const col = EDGE[name] || '#e9c3d4';
     document.documentElement.style.background = col;
     document.body.style.background = col;
     stage.style.background = col;
   }
-  addEventListener('resize', fit); addEventListener('orientationchange', fit);
+  const refit = () => { fit(); centreStage(); };
+  addEventListener('resize', refit); addEventListener('orientationchange', refit);
   fit(); paint('pradzia');
 
   // ---- screens -------------------------------------------------------
@@ -247,7 +256,7 @@
     else if (current === 'testas2') setTimeout(() => { qframe.src = 'about:blank'; }, 520);
     if (name !== 'testas2'){ qframe.style.height = '844px'; setStageH(844); }
     paint(name);
-    scrollTo(0, 0);
+    centreStage();
     current = name;
     if (location.hash.slice(1) !== name) history.pushState(null, '', '#' + name);
   }
@@ -443,6 +452,8 @@
     }
   });
 
+
+  centreStage();
 
   // open on whatever the hash asks for — last, so everything above exists
   const start = location.hash.slice(1);
