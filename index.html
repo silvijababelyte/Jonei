@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Su gimtadieniu, Jone</title>
+<meta name="claude:search" content="A Lithuanian birthday gift website for a friend called Jone, built as a phone-sized interactive card. A cover screen leads to a page of gift hearts, and one of them opens a handwritten letter that types itself on over a pastel card with twinkling stars. Pink and pastel, script headings, soft gradients.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--w:390;--h:844}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:#e9c3d4}
+  html,body{margin:0;overflow-x:hidden}
+  body{font-family:Montserrat,-apple-system,BlinkMacSystemFont,sans-serif;background:#e9c3d4}
+  #fit{position:relative;margin:0 auto;overflow:hidden}
+  #stage{position:absolute;top:0;left:0;width:390px;height:844px;
+    transform-origin:0 0;overflow:hidden}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="fit"><div id="stage">
+
+  <style>
+    .screen{position:absolute;inset:0;opacity:0;visibility:hidden;
+      transition:opacity .42s ease, transform .42s cubic-bezier(.22,.61,.36,1);
+      transform:translateY(14px) scale(.995)}
+    .screen.on{opacity:1;visibility:visible;transform:none}
+    .screen.back{transform:translateY(-10px) scale(1.01)}
+    .plate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+    .hit{position:absolute;cursor:pointer;background:transparent;border:0;padding:0}
+    .hit:active{transform:scale(.96)}
+    .hit{transition:transform .12s ease}
+  </style>
+
+  <!-- COVER -->
+  <section class="screen on" id="s-pradzia">
+    <img class="plate" src="img/cover.webp" alt="">
+    <button class="hit" id="go-dovanos" aria-label="Pradėti"
+            style="left:89.6px;top:622px;width:210.4px;height:74.9px"></button>
+  </section>
+
+  <!-- GIFT HEARTS -->
+  <style>
+    #s-dovanos .hit{border-radius:40%}
+  </style>
+  <section class="screen" id="s-dovanos">
+    <img class="plate" src="img/dovanos.webp" alt="">
+    <button class="hit" data-go="laiskas"  aria-label="Laiškas"       style="left:29.9px;top:321.5px;width:67.9px;height:57.9px"></button>
+    <button class="hit" data-go="foto"     aria-label="Foto"          style="left:170.6px;top:246px;width:69.3px;height:57.9px"></button>
+    <button class="hit" data-go="linkiu" aria-label="Palinkėjimai" style="left:286.3px;top:326.9px;width:77.6px;height:64.7px"></button>
+    <button class="hit" data-go="taro"     aria-label="Taro"          style="left:48.3px;top:600.7px;width:63.7px;height:57.9px"></button>
+    <button class="hit" data-go="testas"  aria-label="Testas"        style="left:187px;top:646px;width:63.7px;height:57.9px"></button>
+    <button class="hit" data-go="dovana"  aria-label="Dovana"        style="left:295.3px;top:596.2px;width:69.6px;height:57.9px"></button>
+  </section>
+
+  <!-- LETTER -->
+  <style>
+    #lhead{position:absolute;left:80.3px;top:199.7px;width:206.7px;height:19px}
+    /* exact positions read out of the Canva PDF */
+    #letter{position:absolute;left:62.3px;top:233.6px;width:264px;height:348px;
+      padding:0;overflow:hidden;
+      font-size:9.8px;line-height:14.25px;color:#000;white-space:pre-wrap;word-break:normal}
+    .spark{position:absolute;pointer-events:none;opacity:0;background:#fff;
+      filter:drop-shadow(0 0 2px rgba(255,255,255,.9));
+      clip-path:polygon(50% 0%,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0% 50%,43% 43%);
+      animation:tw 3.4s ease-in-out infinite}
+    @keyframes tw{0%,100%{opacity:0;transform:scale(.35) rotate(0deg)}
+                  45%{opacity:.95;transform:scale(1) rotate(22deg)}}
+  </style>
+  <section class="screen" id="s-laiskas">
+    <img class="plate" src="img/laiskas.webp" alt="">
+    <div id="sparks"></div>
+    <img id="lhead" src="img/laiskas-head.png" alt="Brangi Jonyte,">
+    <div id="letter"></div>
+    <button class="hit" data-go="dovanos" aria-label="Grįžti atgal"
+            style="left:89.6px;top:674.7px;width:210.4px;height:74.9px"></button>
+  </section>
+
+  <!-- FOTO : 2026 akimirkos -->
+  <style>
+    #ak-head{position:absolute;left:74.7px;top:115.7px;width:242.3px;height:123px}
+    #ak-track{position:absolute;left:0;top:326.7px;width:390px;height:350px;
+      display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+      scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    #ak-track::-webkit-scrollbar{display:none}
+    .slide{position:relative;flex:0 0 390px;min-width:0;height:350px;scroll-snap-align:center;
+      scroll-snap-stop:always}
+    .slide img{position:absolute;left:44.7px;top:0;width:300.7px;height:349.7px;
+      cursor:pointer;-webkit-user-drag:none;user-select:none}
+    #ak-butterfly{position:absolute;left:266.7px;top:626.7px;width:122px;height:98.3px;
+      pointer-events:none}
+    #ak-back{position:absolute;left:86px;top:700px;width:218px;height:82.7px;border:0;padding:0;
+      background:none;cursor:pointer;opacity:0;pointer-events:none}
+    #ak-back.show{opacity:1;pointer-events:auto}
+    #ak-back img{width:100%;height:100%;display:block}
+    #ak-back:active{transform:scale(.97)}
+  </style>
+  <section class="screen" id="s-foto">
+    <img class="plate" src="img/akimirkos.webp" alt="">
+    <img id="ak-head" src="img/ak-head.png" alt="2026 akimirkos">
+    <div id="ak-track"></div>
+    <img id="ak-butterfly" src="img/ak-butterfly.png" alt="">
+    <button id="ak-back" data-go="dovanos" aria-label="Grįžti"><img src="img/btn-grizti.png" alt=""></button>
+  </section>
+
+
+  <!-- PALINKĖJIMAI : ateinantiems metams linkiu -->
+  <style>
+    #li-track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;
+      scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    #li-track::-webkit-scrollbar{display:none}
+    .wish{position:relative;flex:0 0 390px;min-width:0;height:844px;scroll-snap-align:center;
+      scroll-snap-stop:always}
+    .wish img{position:absolute;inset:0;width:390px;height:844px;-webkit-user-drag:none;
+      user-select:none;cursor:pointer}
+    .wish .hit{z-index:2}
+  </style>
+  <section class="screen" id="s-linkiu">
+    <div id="li-track"></div>
+  </section>
+
+
+  <style>
+    #s-taro img.bg, #s-taro2 img.bg{position:absolute;inset:0;width:390px;height:844px}
+    #taro-head{position:absolute;left:65px;top:154px;width:260px;height:126px;
+      transition:opacity .3s ease}
+    #taro-stage{position:absolute;inset:0;perspective:1200px}
+    .tcard{position:absolute;width:103px;height:179px;cursor:pointer;transform-origin:0 0;
+      transform-style:preserve-3d;
+      transition:transform .75s cubic-bezier(.45,.05,.2,1) .34s, opacity .34s ease}
+    .tflip{position:absolute;inset:0;transform-style:preserve-3d;
+      transition:transform .75s cubic-bezier(.45,.05,.2,1) .34s}
+    .tface{position:absolute;inset:0;width:100%;height:100%;border-radius:3px;
+      backface-visibility:hidden;-webkit-backface-visibility:hidden;
+      box-shadow:0 3px 10px rgba(120,80,100,.22);-webkit-user-drag:none;user-select:none}
+    .tface.tf{transform:rotateY(180deg)}
+    .tcard.gone{opacity:0;pointer-events:none;transition-delay:0s}
+    .tcard.pick{z-index:3;pointer-events:none}
+    .tcard.pick .tflip{transform:rotateY(180deg)}
+    #taro-read{position:absolute;left:34px;top:515px;width:323px;height:217px;
+      opacity:0;transition:opacity .5s ease;pointer-events:none}
+    #taro-back{position:absolute;left:83.3px;top:743.3px;width:223.3px;height:90px;
+      border:0;padding:0;background:transparent;opacity:0;pointer-events:none;
+      transition:opacity .5s ease .1s;cursor:pointer}
+    #taro-back img{width:100%;height:100%;-webkit-user-drag:none}
+    #s-taro2.out #taro-head{opacity:0}
+    #s-taro2.done #taro-read{opacity:1}
+    #s-taro2.done #taro-back{opacity:1;pointer-events:auto}
+  </style>
+  <section class="screen" id="s-taro">
+    <img class="bg" src="img/taro-intro.webp" alt="">
+    <button class="hit" data-go="taro2" aria-label="Pažiūrėti"
+            style="left:89.6px;top:457.5px;width:196.4px;height:71.5px"></button>
+  </section>
+  <section class="screen" id="s-taro2">
+    <img class="bg" src="img/taro-clean.webp" alt="">
+    <img id="taro-head" src="img/taro-head.png" alt="Išsirink vieną kortą">
+    <div id="taro-stage"></div>
+    <img id="taro-read" alt="">
+    <button id="taro-back" data-go="dovanos" aria-label="Grįžti atgal">
+      <img src="img/btn-atgal.png" alt=""></button>
+  </section>
+
+
+  <style>
+    #s-testas img.bg{position:absolute;inset:0;width:390px;height:844px}
+    #qframe{position:absolute;inset:0;width:390px;height:844px;border:0;display:block}
+  </style>
+  <section class="screen" id="s-testas">
+    <img class="bg" src="img/testas.webp" alt="">
+    <button class="hit" data-go="testas2" aria-label="Pradėti"
+            style="left:103.7px;top:466px;width:183.7px;height:73px"></button>
+  </section>
+  <section class="screen" id="s-testas2">
+    <iframe id="qframe" title="Kokia tu bestė?" src="about:blank"></iframe>
+  </section>
+
+
+  <style>
+    #s-dovana img.bg{position:absolute;inset:0;width:390px;height:844px}
+    #s-dovana a.hit{display:block}
+  </style>
+  <section class="screen" id="s-dovana">
+    <img class="bg" src="img/dovana.webp" alt="">
+    <a class="hit" href="https://drive.google.com/drive/folders/11hubpx3ZPpKyxlANl-OV-tO4Fh27G4AH"
+       target="_blank" rel="noopener" aria-label="Atidaryti dovaną"
+       style="left:229px;top:348px;width:42px;height:36px"></a>
+    <button class="hit" data-go="dovanos" aria-label="Atgal"
+            style="left:100px;top:676px;width:192px;height:74px"></button>
+  </section>
+
+  <style>
+    #toast{position:absolute;left:50%;bottom:28px;transform:translateX(-50%) translateY(10px);
+      background:rgba(60,45,55,.82);color:#fff;font-size:11px;padding:8px 14px;border-radius:99px;
+      opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}
+    #toast.on{opacity:1;transform:translateX(-50%)}
+  </style>
+  <div id="toast"></div>
+
+</div></div>
+
+<script>
+(function(){
+  const stage = document.getElementById('stage');
+  const fitBox = document.getElementById('fit');
+  // the art is 390x844; on a phone it fills the width edge to edge, and the
+  // page itself scrolls when that makes it taller than the screen
+  const EDGE = {pradzia:'#f8c8d1', dovanos:'#eec5dd', laiskas:'#f4bcc9', foto:'#f8d1d7',
+                linkiu:'#d4bbbd', taro:'#d4bbbd', taro2:'#d4bbbd', testas:'#d4bbbd',
+                testas2:'#d4bbbd', dovana:'#bdc8cb'};
+  let baseH = 844, stageH = 844;
+  const fit = () => {
+    const s = Math.min(innerWidth, 430) / 390;   // fills a phone, caps on a desktop
+    stageH = Math.max(baseH, Math.ceil(innerHeight / s));   // never leave a bare strip
+    stage.style.height  = stageH + 'px';
+    stage.style.transform = 'scale(' + s + ')';
+    fitBox.style.width  = (390 * s) + 'px';
+    fitBox.style.height = (stageH * s) + 'px';
+  };
+  function setStageH(h){ baseH = Math.max(844, Math.round(h)); fit(); }
+  function paint(name){
+    const col = EDGE[name] || '#e9c3d4';
+    document.documentElement.style.background = col;
+    document.body.style.background = col;
+    stage.style.background = col;
+  }
+  addEventListener('resize', fit); addEventListener('orientationchange', fit);
+  fit(); paint('pradzia');
+
+  // ---- screens -------------------------------------------------------
+  const screens = [...document.querySelectorAll('.screen')];
+  const nameOf = el => el.id.replace('s-', '');
+  let current = 'pradzia';
+
+  function show(name, back){
+    if (!document.getElementById('s-' + name) || name === current) return;
+    screens.forEach(s => {
+      const me = nameOf(s) === name;
+      s.classList.toggle('back', !me && back === true);
+      s.classList.toggle('on', me);
+    });
+    if (current === 'taro2') setTimeout(resetTaro, 520);
+    if (name === 'testas2') qframe.src = 'quiz.html?go=1';
+    else if (current === 'testas2') setTimeout(() => { qframe.src = 'about:blank'; }, 520);
+    if (name !== 'testas2'){ qframe.style.height = '844px'; setStageH(844); }
+    paint(name);
+    scrollTo(0, 0);
+    current = name;
+    if (location.hash.slice(1) !== name) history.pushState(null, '', '#' + name);
+  }
+
+  document.getElementById('go-dovanos').addEventListener('click', () => show('dovanos'));
+  document.querySelectorAll('[data-go]').forEach(b =>
+    b.addEventListener('click', () => show(b.dataset.go, b.dataset.go === 'dovanos')));
+
+  const toast = document.getElementById('toast');
+  let toastT;
+  document.querySelectorAll('[data-soon]').forEach(b => b.addEventListener('click', () => {
+    toast.textContent = b.dataset.soon + ' — dar statoma';
+    toast.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => toast.classList.remove('on'), 1600);
+  }));
+
+  addEventListener('hashchange', () => show(location.hash.slice(1) || 'pradzia', true));
+
+  // ---- twinkling stars over the letter -------------------------------
+  const sparks = document.getElementById('sparks');
+  const spots = [[22,70],[338,96],[58,196],[352,250],[14,420],[366,392],[30,612],[344,618],
+                 [92,742],[300,756],[176,56],[210,792],[66,52],[324,52]];
+  spots.forEach(([x, y], i) => {
+    const d = document.createElement('i');
+    const size = 9 + (i % 3) * 6;
+    d.className = 'spark';
+    d.style.cssText = 'left:' + (x - size / 2) + 'px;top:' + (y - size / 2) + 'px;width:' + size +
+      'px;height:' + size + 'px;animation-delay:' + (i * 0.37).toFixed(2) + 's;' +
+      'animation-duration:' + (2.8 + (i % 4) * 0.5).toFixed(1) + 's';
+    sparks.appendChild(d);
+  });
+
+  // ---- the letter types itself ---------------------------------------
+  const TEXT =
+"Sveikinu su tavo diena ir labai liūdžiu, jog negaliu būti šalia. Tačiau siunčiu pačias geriausias mintis ir palinkėjimus. Nors ir esam toli, tačiau nei kiek nesijaudinu - jau visko tiek patirta, jog niekas mūsų nebeišskirs. Už tai esu tau labai dėkinga - visus skambučius, juoką, vakarienes kartu, nesąmones ir daugybę mažų akimirkų, kurios iš tikrųjų buvo didelės. Esi best of the best bestė, draugė, su kuria lengva būti savimi, pasakyti bet ką ir atėjus į svečius neklausus atsidaryti šaldytuvą. 100% esi verta geriausios draugės titulo, kurio iš tavęs jau turbūt niekas neatims. Labai tave myliu ir dažnai pagalvoju, kaip norėčiau, kad Jonė dabar būtų šalia 🩷 Linkiu, kad tavo visos svajonės išsipildytų su kaupu ir po metų kalbėtume, koks gyvenimas nuostabus. Susitiksim kitais metais, kartu gersim arbatą, maudysimės ežere, valgysim sušius, juoksimės, trauksim taro kortas ir šoksim prieš kamerą.\n\nMyliu, bučiuoju ir laaaaabai pasilgau 🩷\nO šiandien pasilinksmink ir tik nesitvarkyk namų!\n\nSilvija.";
+
+  document.getElementById('letter').textContent = TEXT;
+
+  // ---- 2026 akimirkos: swipeable polaroids ---------------------------
+  const CAPS = ['Pasitinkam naujuosius','Valgom tortilijas','Švenčiam Kaziuką','Nešam šiukšles','Laukiam steikų',
+                'Skaitom prieš miegą','Kraustom Silviją','Skeitinam','Klojam lovą',
+                'Maudomės ežere','Selfinamės','Niurkom kačiuką'];
+  const track = document.getElementById('ak-track');
+  CAPS.forEach((cap, n) => {
+    const s = document.createElement('div');
+    s.className = 'slide';
+    const img = document.createElement('img');
+    img.src = 'img/foto-' + String(n).padStart(2, '0') + '.webp';
+    img.alt = cap;
+    s.append(img);
+    track.appendChild(s);
+  });
+
+  const slideIndex = () => Math.round(track.scrollLeft / 390);
+  function goSlide(dir){
+    const next = Math.min(CAPS.length - 1, Math.max(0, slideIndex() + dir));
+    track.scrollTo({ left: next * 390, behavior: 'smooth' });
+  }
+  // tap the left quarter to go back, the rest to go on; the last photo only goes back
+  track.addEventListener('click', e => {
+    if (e.target.tagName !== 'IMG') return;
+    if (slideIndex() >= CAPS.length - 1) { goSlide(-1); return; }
+    const r = e.target.getBoundingClientRect();
+    goSlide(e.clientX - r.left < r.width * 0.25 ? -1 : 1);
+  });
+
+  // the Grįžti button appears once she reaches the last photo
+  const akBack = document.getElementById('ak-back');
+  let akT;
+  track.addEventListener('scroll', () => {
+    clearTimeout(akT);
+    akT = setTimeout(() => {
+      const i = Math.round(track.scrollLeft / 390);
+      akBack.classList.toggle('show', i >= CAPS.length - 1);
+    }, 90);
+  }, { passive: true });
+  addEventListener('keydown', e => {
+    if (current !== 'foto') return;
+    if (e.key === 'ArrowRight') goSlide(1);
+    if (e.key === 'ArrowLeft')  goSlide(-1);
+  });
+  addEventListener('keydown', e => {
+    if (current !== 'linkiu') return;
+    if (e.key === 'ArrowRight') goWish(1);
+    if (e.key === 'ArrowLeft')  goWish(-1);
+  });
+
+
+  // ---- palinkėjimai: intro + ten wishes, same swipe ------------------
+  const liTrack = document.getElementById('li-track');
+  const WISHES = 11;                       // slide 0 is the intro
+  for (let n = 0; n < WISHES; n++){
+    const w = document.createElement('div');
+    w.className = 'wish';
+    const img = document.createElement('img');
+    img.src = 'img/wish-' + String(n).padStart(2, '0') + '.webp';
+    img.alt = '';
+    w.appendChild(img);
+    if (n === 0){                        // the intro keeps its Peržiūrėti button
+      const b = document.createElement('button');
+      b.className = 'hit';
+      b.setAttribute('aria-label', 'Peržiūrėti');
+      b.style.cssText = 'left:100px;top:460px;width:192px;height:80px';
+      b.addEventListener('click', ev => { ev.stopPropagation(); goWish(1); });
+      w.appendChild(b);
+    }
+    if (n === WISHES - 1){               // the last one keeps its Grįžti button
+      const b = document.createElement('button');
+      b.className = 'hit';
+      b.dataset.go = 'dovanos';
+      b.setAttribute('aria-label', 'Grįžti');
+      b.style.cssText = 'left:89.6px;top:674.7px;width:210.4px;height:74.9px';
+      b.addEventListener('click', ev => { ev.stopPropagation(); show('dovanos', true); });
+      w.appendChild(b);
+    }
+    liTrack.appendChild(w);
+  }
+  const liIndex = () => Math.round(liTrack.scrollLeft / 390);
+  function goWish(dir){
+    const next = Math.min(WISHES - 1, Math.max(0, liIndex() + dir));
+    liTrack.scrollTo({ left: next * 390, behavior: 'smooth' });
+  }
+  liTrack.addEventListener('click', e => {
+    if (e.target.tagName !== 'IMG') return;
+    if (liIndex() >= WISHES - 1) { goWish(-1); return; }
+    const r = e.target.getBoundingClientRect();
+    goWish(e.clientX - r.left < r.width * 0.25 ? -1 : 1);
+  });
+
+  // ---- taro: the cards land in a new order each time -----------------
+  const SLOTS = [[33,345],[142,345],[253,345],[33,536],[145,536],[253,536]];
+  const tStage = document.getElementById('taro-stage');
+  const tRead  = document.getElementById('taro-read');
+  const tScr   = document.getElementById('s-taro2');
+  let tBusy = false;
+
+  const tCards = SLOTS.map(([x, y]) => {
+    const c = document.createElement('div');
+    c.className = 'tcard';
+    c.style.left = x + 'px';
+    c.style.top  = y + 'px';
+    c.innerHTML = '<div class="tflip">' +
+      '<img class="tface tb" src="img/card-back.webp" alt="Taro korta">' +
+      '<img class="tface tf" alt=""></div>';
+    c.addEventListener('click', () => pickCard(c, x, y));
+    tStage.appendChild(c);
+    return c;
+  });
+
+  function dealTaro(){                       // a fresh shuffle on every visit
+    const n = [1, 2, 3, 4, 5, 6];
+    for (let i = n.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [n[i], n[j]] = [n[j], n[i]];
+    }
+    tCards.forEach((c, i) => {
+      c.dataset.n = n[i];
+      c.querySelector('.tf').src = 'img/card-' + n[i] + '.webp';
+    });
+  }
+  dealTaro();
+
+  function pickCard(card, x, y){
+    if (tBusy) return;
+    tBusy = true;
+    tRead.src = 'img/read-' + card.dataset.n + '.png';
+    tScr.classList.add('out');                       // the heading clears first
+    tCards.forEach(c => c !== card && c.classList.add('gone'));
+    requestAnimationFrame(() => {                    // then the card turns over on its way in
+      card.classList.add('pick');
+      card.style.transform = 'translate(' + (92 - x) + 'px,' + (136 - y) + 'px) scale(2)';
+    });
+    setTimeout(() => tScr.classList.add('done'), 1120);
+  }
+
+  function resetTaro(){
+    tBusy = false;
+    tScr.classList.remove('done', 'out');
+    tCards.forEach(c => { c.classList.remove('gone', 'pick'); c.style.transform = ''; });
+    dealTaro();
+  }
+
+  // ---- testas: the quiz runs in its own page inside the stage ---------
+  const qframe = document.getElementById('qframe');
+  addEventListener('message', e => {
+    if (e.data === 'quiz-home') { show('dovanos', true); return; }
+    if (e.data === 'quiz-top') { scrollTo(0, 0); return; }
+    // the quiz tells us how tall it is, so the page scrolls instead of the iframe
+    if (e.data && e.data.quizHeight && current === 'testas2'){
+      setStageH(e.data.quizHeight);
+      qframe.style.height = stageH + 'px';
+    }
+  });
+
+
+  // open on whatever the hash asks for — last, so everything above exists
+  const start = location.hash.slice(1);
+  if (start && document.getElementById('s-' + start)) show(start);
+})();
+</script>
+</body>
+</html>

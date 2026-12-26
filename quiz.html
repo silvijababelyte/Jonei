@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kokia tu bestė?</title>
+<meta name="claude:search" content="A Lithuanian personality quiz called Kokia tu beste. Ten questions with eight answers each, scored to one of eight friend types such as Mama, Terapeute, Chill beste or Crazy beste. Soft pink gradient background with script headings and lilac pill buttons, built for a birthday gift website. Similar to a BuzzFeed-style which-one-are-you quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,700&family=Inter:wght@400;500;600&display=swap&subset=latin,latin-ext" rel="stylesheet">
+<style>
+  :root{--ink:#45363d;--soft:#7a6670;--card:rgba(255,255,255,.72);--line:rgba(120,90,110,.16);--pillA:#e9bbe7;--pillB:#bb9ee0}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);
+    background:#f6d9e2 url(img/testas-bg.webp) center/cover fixed no-repeat;
+    display:flex;justify-content:center;padding:28px 18px 48px}
+  .script{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;line-height:1.15}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     TEKSTAS — viską gali keisti čia. Nieko daugiau liesti nereikia.
+     Kiekvienas atsakymas: ["atsakymo tekstas", "Tipas"]
+     ============================================================ -->
+<script id="data">
+const TITLE   = "Kokia tu bestė?";
+const INTRO   = "10 klausimų, ir sužinosi, kokia draugė esi iš tiesų.";
+const START   = "Pradėti";
+const AGAIN   = "Bandyti dar kartą";
+const BACK    = "Atgal";
+
+const QUESTIONS = [
+  ["Geriausia dovana yra…", [
+    ["Dovanų kuponas", "Globėja"],
+    ["Papuošalai", "Mama"],
+    ["Knygos", "Terapeutė"],
+    ["Bilietai į renginį", "Crazy bestė"],
+    ["Megztos kojinės", "Močiutė"],
+    ["Toffifee", "Chill bestė"],
+    ["Taro kortos", "Svajoklė"],
+    ["Bet kas, pagaminta savo rankomis", "Sielos sesė"]
+  ]],
+  ["Draugei sunkus laikotarpis. Kaip ją palaikysi?", [
+    ["Apkabinsiu šimtą kartų per dieną", "Mama"],
+    ["Atvažiuosiu į svečius su dovanomis", "Svajoklė"],
+    ["Išklausysiu jos problemas", "Terapeutė"],
+    ["Nusivesiu į exit klubą, jog pralinksmėtų", "Crazy bestė"],
+    ["Nuolat jai skambinsiu ir rašysiu", "Globėja"],
+    ["Duosiu erdvės pabūti vienai", "Chill bestė"],
+    ["Išgyvensiu viską kartu", "Sielos sesė"],
+    ["Pasisiūlysiu sutvarkyti namus ir pagaminti maisto", "Močiutė"]
+  ]],
+  ["Pasirink emoji:", [
+    ["🥰", "Globėja"],
+    ["😈", "Crazy bestė"],
+    ["🤠", "Sielos sesė"],
+    ["💖", "Mama"],
+    ["💩", "Chill bestė"],
+    ["🙂", "Močiutė"],
+    ["😭", "Terapeutė"],
+    ["😂", "Svajoklė"]
+  ]],
+  ["Ką savaitgalį veiksi su savo beste?", [
+    ["Žiūrėsim juokingus filmus", "Globėja"],
+    ["Eisim sportuoti į gymą", "Močiutė"],
+    ["Išbandysim naują vietą pavalgyti", "Sielos sesė"],
+    ["Važiuosim prie ežero", "Svajoklė"],
+    ["Shopinsimės akre", "Mama"],
+    ["Bursimės taro kortom", "Terapeutė"],
+    ["Eisim į Ryčio Cicino koncertą", "Crazy bestė"],
+    ["Filmuosim šokių video", "Chill bestė"]
+  ]],
+  ["Išsirink sekmadienio vakarienę", [
+    ["Makaronai su sūriu ir dešra", "Terapeutė"],
+    ["Kotletai su bulviu koše ir burokėliais", "Mama"],
+    ["Steikas su bulvytėm ir daržovėm", "Sielos sesė"],
+    ["Keptos bulvės su dešrelėm", "Močiutė"],
+    ["Sumuštinis su kumpiu ir agurku", "Chill bestė"],
+    ["Sushi", "Svajoklė"],
+    ["Lašiša su šviežiom daržovėm", "Globėja"],
+    ["Kebabas su česnakiniu", "Crazy bestė"]
+  ]],
+  ["Sakinys, geriausiai apibūdinantis draugystę", [
+    ["„Draugai – tai šeima, kurią pasirenkame patys.“", "Sielos sesė"],
+    ["„Ne žodžiai, o veiksmai augina tikrą draugystę“", "Mama"],
+    ["„Gera draugystė atgaivina sielą.“", "Globėja"],
+    ["„Gyvenimas – tai nuotykis, kuriuo daliniesi su geriausiais draugais“", "Svajoklė"],
+    ["„Tikrus draugus sieja ne vienas didelis dalykas, o tūkstančiai mažų“", "Chill bestė"],
+    ["„Tikra draugystė - kai vieno žmogaus neiškeistum į šimtus kitų“", "Terapeutė"],
+    ["„Draugas yra tas, kuris suteikia visišką laisvę būti savimi“", "Močiutė"],
+    ["„Geriausios draugės neleidžia daryti kvailysčių... vienai.“", "Crazy bestė"]
+  ]],
+  ["Draugė skambina iš kalėjimo. Tavo pirma reakcija:", [
+    ["„Taip ir žinojau, kad taip bus“", "Svajoklė"],
+    ["„Omg, ar tau viskas gerai????“", "Sielos sesė"],
+    ["„Būsiu už 10min“", "Chill bestė"],
+    ["Juokiesi", "Terapeutė"],
+    ["„Pasakysiu policijai, kad tai buvau aš.“", "Globėja"],
+    ["„Nebijok, nieko nesakysiu mamai“", "Mama"],
+    ["„Neturiu pinigų užstatui. Tvarkykis pati. Sėkmės!“", "Močiutė"],
+    ["Neatsiliepsi", "Crazy bestė"]
+  ]],
+  ["Vasaros atostogoms pasirinktum…", [
+    ["Haikinimo kelionė Alpėse", "Terapeutė"],
+    ["Chilinisu prie ežero kaime", "Sielos sesė"],
+    ["Poilsinė kelionė Ispanijoje su neribotu maistu", "Mama"],
+    ["Autostopu keliausiu po Indiją", "Crazy bestė"],
+    ["Keliausiu į Balį pas geriausią draugę", "Globėja"],
+    ["Neimsiu atostogų ir dirbsiu kuo daugiau", "Močiutė"],
+    ["Liksiu namuose ir miegosiu iki petų", "Chill bestė"],
+    ["Keliausiu į mėnulį", "Svajoklė"]
+  ]],
+  ["Geriausias filmas yra…", [
+    ["Vienas namuose", "Chill bestė"],
+    ["Kaimiečiai Beverlyje", "Močiutė"],
+    ["Twin Peaks", "Terapeutė"],
+    ["Kempiniukas Plačiakelnis", "Sielos sesė"],
+    ["Haris Poteris", "Svajoklė"],
+    ["Zoolander", "Crazy bestė"],
+    ["Draugai", "Globėja"],
+    ["Denis grėsmė visuomenei", "Mama"]
+  ]],
+  ["Tavo bernas:", [
+    ["Veipina, kai tavęs nėra namuose ir po to meluoja, kad neveipino", "Terapeutė"],
+    ["Nemoka priklati lentynos, o jei bando, visada susidaužo pirštus ir apsiverkia", "Svajoklė"],
+    ["Sako, kad dovanoti gėles yra pinigų švaistymas", "Globėja"],
+    ["Vairuoja supuvusį golfą, iš kurio rūksta juodi dūmai", "Močiutė"],
+    ["Alergiškas iki mirties svogūnams", "Crazy bestė"],
+    ["Per gyvenimą nėra perskaitęs nei vienos knygos", "Mama"],
+    ["Žiauriai garsiai knarkia ir spardosi per miegus", "Sielos sesė"],
+    ["Nemėgsta Silvijos", "Chill bestė"]
+  ]]
+];
+
+const RESULTS = {
+  "Mama": "Tu esi klijai, laikantys visą draugių būrį kartu. Be tavęs planai liktų tik planais, o gera nuotaika – kažkur pakeliui. Ir užkandžių visada atsineši tu!",
+  "Terapeutė": "Tu esi petys, į kurį galima atsiremti. Draugės žino, kad visada išklausysi, bet ir pasakysi tai, ką reikia išgirsti. Su tavimi jos jaučiasi saugios – o tai nėra mažas dalykas!",
+  "Chill bestė": "Tau nereikia daug, kad būtų gera. Net jei tiesiog sėdite tame pačiame kambaryje ir darote skirtingus dalykus, tau to užtenka. Jokio vargo, jokio spaudimo!",
+  "Sielos sesė": "Sveikinu! Pasirinkai atsakymus, kuriuos pasirinktų ir Silvija. Jums atrodo, kad esate tas pats žmogus. Kažkas tavyje traukia kitus, o draugės šalia tavęs jaučiasi savimi.",
+  "Močiutė": "Tu esi išmintingoji būrio močiutė, kuria žavimasi dėl brandos ir požiūrio į gyvenimą. Tavo patarimai – geriausi, o draugėms primeni, kas iš tiesų svarbu!",
+  "Crazy bestė": "Tu atneši energiją, linksmybes ir abejotinus sprendimus! Beveik visas juokas prasideda nuo tavęs, o prisiminimai lieka visam gyvenimui!",
+  "Globėja": "Tau rūpi taip stipriai, kad nori apsaugoti draugę nuo liūdesio, nusivylimo, sudaužytos širdies – nuo visko. Visada budi dėl jų, ir jos tai vertina!",
+  "Svajoklė": "Tu esi kūrybinga ir turi vaizduotę – apie tokias idėjas draugės net nepagalvotų. Matai jose tai, ko nemato niekas kitas, ir tai ypatinga!"
+};
+</script>
+<!-- ======================= TEKSTAS BAIGIASI ======================= -->
+
+<style>
+  .wrap{width:100%;max-width:390px}
+  .screen{display:none}
+  .screen.on{display:block;animation:fade .28s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+<div class="wrap">
+
+  <style>
+    .intro{text-align:center;padding:64px 6px 0}
+    .intro h1{font-size:46px;margin:0 0 18px}
+    .intro p{font-size:16px;line-height:1.55;color:var(--soft);margin:0 auto 38px;max-width:290px}
+    .pill{display:inline-block;border:0;cursor:pointer;padding:14px 40px;border-radius:999px;
+      background:linear-gradient(180deg,var(--pillA),var(--pillB));color:#fff;
+      font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:20px;
+      box-shadow:0 6px 18px rgba(150,110,170,.3)}
+    .pill:active{transform:translateY(1px)}
+  </style>
+  <section class="screen on" id="s-intro">
+    <div class="intro">
+      <h1 class="script" id="t-title"></h1>
+      <p id="t-intro"></p>
+      <button class="pill" id="b-start"></button>
+    </div>
+  </section>
+
+  <style>
+    .qhead{display:flex;align-items:center;gap:10px;padding:6px 2px 18px}
+    .bar{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.6);overflow:hidden}
+    .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pillA),var(--pillB));transition:width .3s}
+    .count{font-size:12px;font-weight:600;color:var(--soft);letter-spacing:.04em}
+    .q{font-size:27px;margin:0 0 20px}
+    .opts{display:flex;flex-direction:column;gap:9px}
+    .opt{text-align:left;cursor:pointer;border:1px solid var(--line);background:var(--card);
+      border-radius:16px;padding:14px 16px;font:500 15px/1.4 inherit;color:var(--ink);
+      -webkit-tap-highlight-color:transparent;transition:transform .12s,background .12s}
+    @media (hover:hover){ .opt:hover{background:#fff} }
+    .opt:active{transform:scale(.98);background:#fff}
+    .opt.picked{background:#fff;transform:scale(.98);
+      box-shadow:0 0 0 2px var(--pillB) inset;transition:none}
+    .opt.emoji{font-size:30px;text-align:center;padding:10px}
+    .back{display:block;margin:20px auto 0;border:0;background:none;cursor:pointer;
+      color:var(--soft);font:500 14px inherit;text-decoration:underline;text-underline-offset:3px}
+  </style>
+  <section class="screen" id="s-quiz">
+    <div class="qhead"><div class="bar"><i id="t-bar" style="width:0"></i></div><span class="count" id="t-count"></span></div>
+    <h2 class="q script" id="t-q"></h2>
+    <div class="opts" id="t-opts"></div>
+    <button class="back" id="b-back"></button>
+  </section>
+
+  <style>
+    .res{text-align:center;padding:52px 4px 0}
+    .res .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);
+      margin:0 auto 12px;text-indent:.14em}
+    .res h1{font-size:44px;margin:0 0 22px}
+    .res p{font-size:16px;line-height:1.62;margin:0 auto 36px;max-width:310px}
+  </style>
+  <section class="screen" id="s-res">
+    <div class="res">
+      <p class="kicker">Tu esi</p>
+      <h1 class="script" id="t-type"></h1>
+      <p id="t-text"></p>
+      <button class="pill" id="b-again"></button>
+      <button class="back" id="b-home" style="visibility:visible">Grįžti atgal</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const show = id => document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+
+  $('t-title').textContent = TITLE;
+  $('t-intro').textContent = INTRO;
+  $('b-start').textContent = START;
+  $('b-again').textContent = AGAIN;
+  $('b-back').textContent = BACK;
+
+  let picks = [];
+
+  function renderQuestion(){
+    const i = picks.length;
+    const [q, opts] = QUESTIONS[i];
+    $('t-q').textContent = q;
+    $('t-count').textContent = (i + 1) + ' / ' + QUESTIONS.length;
+    $('t-bar').style.width = (i / QUESTIONS.length * 100) + '%';
+    const box = $('t-opts');
+    box.innerHTML = '';
+    delete box.dataset.busy;
+    opts.forEach(([label, type]) => {
+      const b = document.createElement('button');
+      b.className = 'opt' + (label.length <= 3 ? ' emoji' : '');
+      b.textContent = label;
+      b.addEventListener('click', () => {
+        if (box.dataset.busy) return;
+        box.dataset.busy = '1';
+        b.classList.add('picked');          // show the tap, then move on
+        setTimeout(() => { picks.push(type); step(); }, 180);
+      });
+      box.appendChild(b);
+    });
+    $('b-back').textContent = i === 0 ? 'Grįžti atgal' : BACK;
+    tellHeight();
+    parent.postMessage('quiz-top', '*');
+  }
+
+  function winner(){
+    const tally = {}, firstSeen = {};
+    picks.forEach((t, i) => { tally[t] = (tally[t] || 0) + 1; if (!(t in firstSeen)) firstSeen[t] = i; });
+    // most picks wins; a tie goes to whichever type was chosen earliest
+    return Object.keys(tally).sort((a, b) => tally[b] - tally[a] || firstSeen[a] - firstSeen[b])[0];
+  }
+
+  function step(){
+    save();
+    if (picks.length < QUESTIONS.length) { show('s-quiz'); renderQuestion(); return; }
+    const w = winner();
+    $('t-type').textContent = w;
+    $('t-text').textContent = RESULTS[w] || '';
+    show('s-res');
+    tellHeight();
+    parent.postMessage('quiz-top', '*');
+  }
+
+  $('b-start').addEventListener('click', () => { picks = []; step(); });
+  $('b-again').addEventListener('click', () => { picks = []; save(); show('s-intro'); window.scrollTo(0, 0); });
+  const goHome = () => parent.postMessage('quiz-home', '*');
+  // tell the host how tall this screen is, so the host page scrolls, not this frame
+  const tellHeight = () => {
+    const on = document.querySelector('.screen.on');
+    if (on) parent.postMessage({ quizHeight: on.scrollHeight + 76 }, '*');   // body padding
+  };
+  if (window.ResizeObserver) new ResizeObserver(tellHeight).observe(document.querySelector('.wrap'));
+  $('b-home').addEventListener('click', goHome);
+  $('b-back').addEventListener('click', () => {
+    if (picks.length) { picks.pop(); step(); } else goHome();   // back off question 1 leaves the quiz
+  });
+
+  // keep progress across a republish
+  function save(){ window.claude?.hot?.snapshot?.(() => ({ picks })); }
+  function start(d){
+    picks = Array.isArray(d && d.picks) ? d.picks.filter(t => t in RESULTS) : [];
+    if (picks.length) step(); else show('s-intro');
+  }
+  if (location.search.indexOf('go') > -1) { picks = []; step(); }   // embedded: straight into question 1
+  else if (window.claude?.hot?.ready) window.claude.hot.ready(start);
+  else start(window.claude?.hot?.data ?? {});
+})();
+</script>
+</body>
+</html>
