@@ -425,7 +425,10 @@
     tBusy = true;
     tRead.src = 'img/read-' + card.dataset.n + '.png';
     tScr.classList.add('out');                       // the heading clears first
-    tCards.forEach(c => c !== card && c.classList.add('gone'));
+    tCards.forEach(c => { if (c !== card){ c.classList.add('gone'); c.style.opacity = '0'; } });
+    setTimeout(() => tCards.forEach(c => {           // belt and braces: iOS can skip the fade
+      if (c !== card) c.style.visibility = 'hidden';
+    }), 420);
     requestAnimationFrame(() => {                    // then the card turns over on its way in
       card.classList.add('pick');
       card.style.transform = 'translate(' + (92 - x) + 'px,' + (136 - y) + 'px) scale(2)';
@@ -436,7 +439,10 @@
   function resetTaro(){
     tBusy = false;
     tScr.classList.remove('done', 'out');
-    tCards.forEach(c => { c.classList.remove('gone', 'pick'); c.style.transform = ''; });
+    tCards.forEach(c => {
+      c.classList.remove('gone', 'pick');
+      c.style.transform = ''; c.style.opacity = ''; c.style.visibility = '';
+    });
     dealTaro();
   }
 
